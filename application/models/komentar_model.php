@@ -4,7 +4,7 @@
  * Class Model untuk resource komentar materi
  *
  * @package Elearning Dokumenary
- * @link    http://www.dokumenary.net
+ * @link    https://www.dokumenary.my.id
  * @since   1.5
  * @author  Almazari
  */

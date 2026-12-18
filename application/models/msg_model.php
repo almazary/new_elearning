@@ -4,7 +4,7 @@
  * Class Model untuk resource message
  *
  * @package Elearning Dokumenary
- * @link    http://www.dokumenary.net
+ * @link    https://www.dokumenary.my.id
  * @author  Almazari <almazary@gmail.com>
  */
 class Msg_model extends CI_Model

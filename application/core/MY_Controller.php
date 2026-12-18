@@ -7,7 +7,7 @@
  * @author    Almazari <almazary@gmail.com>
  * @copyright Copyright (c) 2013 - 2016, Dokumenary Net.
  * @since     1.0
- * @link      http://dokumenary.net
+ * @link      https://www.dokumenary.my.id
  *
  * INDEMNITY
  * You agree to indemnify and hold harmless the authors of the Software and
@@ -46,9 +46,9 @@ class MY_Controller extends CI_Controller
 
         date_default_timezone_set($this->default_timezone);
 
-        $this->update_link        = 'http://www.dokumenary.my.id/category/new-elearning/feed/';
-        $this->portal_update_link = 'http://www.dokumenary.my.id/category/new-elearning/';
-        $this->bug_tracker_link   = 'http://www.dokumenary.my.id/category/bug-tracker-new-elearning/';
+        $this->update_link        = 'https://www.dokumenary.my.id/category/new-elearning/feed/';
+        $this->portal_update_link = 'https://www.dokumenary.my.id/category/new-elearning/';
+        $this->bug_tracker_link   = 'https://www.dokumenary.my.id/category/bug-tracker-new-elearning/';
 
         # load helper
         $this->load->helper(array('url', 'form', 'text', 'elearning', 'security', 'file', 'number', 'date', 'download', 'plugins'));
@@ -597,54 +597,19 @@ class MY_Controller extends CI_Controller
     }
 
     /**
-     * Method untuk mengambil informasi yang urgent dari dokumenary.net
+     * Dulu mengambil info penting dari http://elearningupdates.dokumenary.net/urgent_info.php
+     * lalu menampilkannya apa adanya (tanpa escape) di dashboard admin.
      *
-     * @param boolean $skip_check_time
+     * Domain dokumenary.net sudah tidak terdaftar: siapa pun yang membelinya bisa menyisipkan
+     * HTML/JavaScript ke dashboard setiap sekolah. Karena itu info tidak diambil lagi, dan info
+     * lama yang masih tersimpan di database (field check-urgent-info) juga tidak ditampilkan.
+     *
+     * @param boolean $skip_check_time tidak dipakai lagi, dipertahankan untuk kompatibilitas
+     * @return string selalu kosong
      * @since 2.0
      */
     function check_urgent_info($skip_check_time = false)
     {
-        $field_id = "check-urgent-info";
-        $check_urgent = retrieve_field($field_id);
-
-        if ($skip_check_time) {
-            $ok_check = true;
-        } else {
-            $ok_check  = false;
-            if (empty($check_urgent)) {
-                $ok_check = true;
-            } else {
-                $cek_val = json_decode($check_urgent['value'], 1);
-                # bikin 30 menit sekali saja checknya
-                $date_plus = strtotime("+30 minute", strtotime($cek_val['last_check']));
-                if ($date_plus < strtotime(date('Y-m-d H:i:s'))) {
-                    $ok_check = true;
-                }
-            }
-        }
-
-        if ($ok_check) {
-            $url_urgent_info = "http://elearningupdates.dokumenary.net/urgent_info.php";
-            $result_html = get_url_data($url_urgent_info);
-
-            $update_value = json_encode(array(
-                'info'       => $result_html,
-                'last_check' => date('Y-m-d H:i:s'),
-            ));
-
-            if (empty($check_urgent)) {
-                create_field($field_id, "Check Urgent Info", $update_value);
-            } else {
-                update_field($field_id, "Check Urgent Info", $update_value);
-            }
-        }
-
-        if (isset($result_html)) {
-            return $result_html;
-        } elseif (!empty($cek_val['info'])) {
-            return $cek_val['info'];
-        }
-
         return "";
     }
 }
