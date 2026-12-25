@@ -749,6 +749,10 @@ class Pengajar extends MY_Controller
 
     function filter_action()
     {
+        if (!is_admin()) {
+            redirect('welcome');
+        }
+
         if ($this->form_validation->run('pengajar/filter') == TRUE) {
             $pengajar_ids = $this->input->post('pengajar_id', TRUE);
             $status_id    = (int)$this->input->post('status_id', TRUE);

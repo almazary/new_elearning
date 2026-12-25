@@ -358,6 +358,10 @@ class Siswa extends MY_Controller
 
     function filter_action()
     {
+        if (!is_admin()) {
+            redirect('welcome');
+        }
+
         if ($this->form_validation->run('siswa/filter') == TRUE) {
             $siswa_ids = $this->input->post('siswa_id', TRUE);
             $status_id = (int)$this->input->post('status_id', TRUE);

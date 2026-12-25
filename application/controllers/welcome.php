@@ -441,6 +441,10 @@ class Welcome extends MY_Controller
     {
         must_login();
 
+        if (!is_admin()) {
+            redirect('welcome');
+        }
+
         $data = array();
 
         switch ($segment_3) {
